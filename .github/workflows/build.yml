@@ -10,8 +10,9 @@ on:
         description: "Adrès sit ZoCash la"
         required: true
       token:
-        description: "Token build (yon sèl itilizasyon)"
-        required: true
+        description: "Token build (sèlman si sekrè a pa mete)"
+        required: false
+        default: ""
 
 jobs:
   apk:
@@ -20,7 +21,7 @@ jobs:
     env:
       ZC_SERVER: ${{ github.event.inputs.server }}
       ZC_BUILD_ID: ${{ github.event.inputs.build_id }}
-      ZC_BUILD_TOKEN: ${{ github.event.inputs.token }}
+      ZC_BUILD_TOKEN: ${{ secrets.ZC_BUILD_TOKEN != '' && secrets.ZC_BUILD_TOKEN || github.event.inputs.token }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Kache token an nan jounal yo
